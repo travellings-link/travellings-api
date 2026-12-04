@@ -10,7 +10,7 @@ router.get('/:id', async (req, res) => {
     }
     try {
         const web = await webModel.findByPk(req.params.id);
-        res.json({ success: true, data: { id: web.id, name: web.name, link: web.link, status: web.status, tag: web.tag } });
+        res.json({ success: true, data: { id: web.id, name: web.name, link: web.link, status: web.status, tag: web.tag, issue: web.issue ?? null, email: web.email ?? null } });
     } catch (error) {
         res.json({ success: false, msg: "没找到捏 ╮(￣▽￣)╭"})
     }

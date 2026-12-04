@@ -41,6 +41,16 @@ const webModel = sql.define(
 			type: DataTypes.BOOLEAN,
 			allowNull: true,
 		},
+		// 申请/变更 Issue 编号（可空，暂未自动写入）
+		issue: {
+			type: DataTypes.INTEGER,
+			allowNull: true,
+		},
+		// 站长联系邮箱（可空）
+		email: {
+			type: DataTypes.STRING,
+			allowNull: true,
+		},
 	},
 	{
 		timestamps: false,

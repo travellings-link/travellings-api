@@ -3,15 +3,21 @@ const log = require('../../../modules/logger');
 const setLabel = require('../../../utils/setLabel');
 const { webModel } = require('../../../modules/sqlModel');
 const redisClient = require('../../../modules/redisClient');
+const { normalizeIssue, normalizeEmail } = require('../../../modules/siteFields');
 
 const router = express.Router();
 
 router.post('/', async (req, res) => {
-    const { id, name, link, tag, status, issuesId } = req.body;
+    const { id, name, link, tag, status, issuesId, issue, email } = req.body;
 
     if (!id) {
         return res.json({ success: false, msg: "至少应该告诉我编号（id）吧 ヽ(‘⌒´メ)ノ" });
     }
+
+    const issueField = normalizeIssue(issue);
+    const emailField = normalizeEmail(email);
+    if (!issueField.ok) return res.json({ success: false, msg: issueField.msg });
+    if (!emailField.ok) return res.json({ success: false, msg: emailField.msg });
 
     try {
         const web = await webModel.findByPk(id);
@@ -22,6 +28,9 @@ router.post('/', async (req, res) => {
             if (link) web.link = link;
             if (tag) web.tag = tag;
             if (status) web.status = status;
+            // issue / email 可选；显式传 null/空串表示清空，不传则不改动
+            if (issue !== undefined) web.issue = issueField.value;
+            if (email !== undefined) web.email = emailField.value;
 
             await web.save();
 
