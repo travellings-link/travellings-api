@@ -41,7 +41,7 @@ const webModel = sql.define(
 			type: DataTypes.BOOLEAN,
 			allowNull: true,
 		},
-		// 申请/变更 Issue 编号（可空，暂未自动写入）
+		// 该站对应的 Issue 编号（可空）：有有效变更取最后一个有效变更，否则取申请 Issue。
 		issue: {
 			type: DataTypes.INTEGER,
 			allowNull: true,

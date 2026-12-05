@@ -67,7 +67,8 @@ async function getDataFromDB(req, res, cacheKey, status, tag) {
 		tag: web.tag,
 		failedReason: web.failedReason,
 		isManualChecked: web.isManualChecked,
-		// 该站的申请 Issue 编号，工具端据此提供跳转；可空，前端自行判空。
+		// 该站对应的 Issue 编号（最后一个有效变更优先，否则申请 Issue），工具端据此跳转；
+		// 可空，前端自行判空。
 		issue: web.issue,
 		// email 供成员列表后台编辑维护（新增/修改站点信息时回填）。
 		// /all 是公开接口，因此这里只带出值、不做额外聚合；字段本身可空。
