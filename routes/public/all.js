@@ -67,6 +67,8 @@ async function getDataFromDB(req, res, cacheKey, status, tag) {
 		tag: web.tag,
 		failedReason: web.failedReason,
 		isManualChecked: web.isManualChecked,
+		// 该站的申请 Issue 编号，工具端据此提供跳转；可空，前端自行判空。
+		issue: web.issue,
 	}));
 
 	// 写入 redis
