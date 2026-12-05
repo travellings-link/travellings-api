@@ -20,4 +20,14 @@ function normalizeEmail(v) {
     return { ok: true, value: v };
 }
 
-module.exports = { normalizeIssue, normalizeEmail };
+// 连续自动巡查失败次数：非负整数。巡查机器人每轮写回，管理员可在成员列表后台手动订正。
+function normalizeRefail(v) {
+    if (v === undefined || v === null || v === '') return { ok: true, value: null };
+    const n = Number(v);
+    if (!Number.isInteger(n) || n < 0) {
+        return { ok: false, msg: "refail 必须是非负整数" };
+    }
+    return { ok: true, value: n };
+}
+
+module.exports = { normalizeIssue, normalizeEmail, normalizeRefail };

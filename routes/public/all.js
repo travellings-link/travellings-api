@@ -69,6 +69,11 @@ async function getDataFromDB(req, res, cacheKey, status, tag) {
 		isManualChecked: web.isManualChecked,
 		// 该站的申请 Issue 编号，工具端据此提供跳转；可空，前端自行判空。
 		issue: web.issue,
+		// email 供成员列表后台编辑维护（新增/修改站点信息时回填）。
+		// /all 是公开接口，因此这里只带出值、不做额外聚合；字段本身可空。
+		email: web.email,
+		// 连续自动巡查失败次数，后台据此判断站点是否长期异常。
+		refail: web.refail,
 	}));
 
 	// 写入 redis
