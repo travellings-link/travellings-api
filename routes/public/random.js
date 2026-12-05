@@ -38,7 +38,7 @@ router.get('/', async (req, res) => {
         if (!web) {
             res.json({ success: false, msg: "暂时没有状态为 RUN 且该查询条件的站点喵~" });
         } else {
-            res.json({ success: true, data: [{ id: web.id, name: web.name, url: web.link, tag: web.tag, issue: web.issue }]});
+            res.json({ success: true, data: [{ id: web.id, name: web.name, url: web.link, tag: web.tag, issue: web.issue, email: web.email }]});
         }
     } catch (error) {
         log.err(error, "RANDOM")
