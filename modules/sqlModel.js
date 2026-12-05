@@ -41,6 +41,16 @@ const webModel = sql.define(
 			type: DataTypes.BOOLEAN,
 			allowNull: true,
 		},
+		// 该站对应的 Issue 编号（可空）：有有效变更取最后一个有效变更，否则取申请 Issue。
+		issue: {
+			type: DataTypes.INTEGER,
+			allowNull: true,
+		},
+		// 站长联系邮箱（可空）
+		email: {
+			type: DataTypes.STRING,
+			allowNull: true,
+		},
 	},
 	{
 		timestamps: false,
